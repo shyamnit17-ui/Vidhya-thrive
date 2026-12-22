@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Brand Primary: Deep Academic Navy / Indigo */
+  --color-brand-50: #f0f5fa;
+  --color-brand-100: #dce7f3;
+  --color-brand-200: #b9cfe7;
+  --color-brand-300: #8badce;
+  --color-brand-400: #5782b0;
+  --color-brand-500: #335f91;
+  --color-brand-600: #254a75;
+  --color-brand-700: #1e3a5f;
+  --color-brand-800: #172e4c;
+  --color-brand-900: #102138;
+  --color-brand-950: #0a1526;
+
+  /* Brand Accent: Warm Saffron / Amber */
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+
+  /* Growth Accent: Teal / Emerald (NEET & progress) */
+  --color-growth-50: #f0fdfa;
+  --color-growth-100: #ccfbf1;
+  --color-growth-200: #99f6e4;
+  --color-growth-500: #14b8a6;
+  --color-growth-600: #0d9488;
+  --color-growth-700: #0f766e;
+
+  /* Surfaces & Ink */
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f2ee;
+  --color-line: #e5e7eb;
+  --color-line-strong: #cbd5e1;
+  --color-ink: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748b;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 10px 30px -10px rgba(30, 58, 95, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle dot grid for hero/CTA depth */
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(30, 58, 95, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
