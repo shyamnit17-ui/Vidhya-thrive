@@ -1,33 +1,162 @@
-# Vidhya-thrive
+# Vidhya Thrive
 
-An educational web application for JEE and NEET aspirants — Vidhya Thrive.
+An educational web application for JEE and NEET aspirants — built for conceptual clarity, structured practice, and calm exam readiness.
+
+> **Current Phase:** Frontend Foundation (`v0.1.0`) — responsive marketing/landing frontend and scalable React architecture. Backend, database, and authentication are not implemented yet.
 
 ## Tech Stack
 
-- React 19 + Vite
-- JavaScript (ES Modules)
-- Tailwind CSS v4
-- React Router v7
+- **Frontend Framework:** React 19 (`^19.0.0`)
+- **Build Tool:** Vite 6 (`^6.3.0`)
+- **Language:** JavaScript (ES Modules)
+- **Styling:** Tailwind CSS v4 (`^4.1.0`, via `@tailwindcss/vite`)
+- **Routing:** React Router v7 (`^7.5.0`)
+- **Icons:** Lightweight inline SVG components (no third-party icon library)
+- **Fonts:** `Plus Jakarta Sans` and `Inter` (loaded via Google Fonts)
 
-## Getting Started
+## Implemented Features (Phase 1 — Frontend Foundation)
 
-```bash
-npm install
-npm run dev
+- **Design System:** Semantic color tokens (`brand`, `accent`, `growth`, `canvas`, `surface`, `ink`), typography scale, focus-visible outlines, subtle shadows, and `prefers-reduced-motion` support in `src/index.css`.
+- **Reusable Components:**
+  - `Button` — supports `primary`, `accent`, `secondary`, `ghost`, and `outlineLight` variants across `sm`, `md`, and `lg` sizes, rendering as `<button>`, React Router `<Link>`, or `<a>`.
+  - `Navbar` — sticky scroll-aware header with active section highlighting, accessible mobile menu drawer (`aria-expanded`, closes on route change and `Escape`), and skip-to-content support via `MainLayout`.
+  - `Footer` — responsive 4-column layout with navigation links, exam track switcher links, contact link, and dynamic copyright year.
+  - `Container`, `SectionHeading`, `BrandLogo`, and `Icon`.
+- **Responsive Landing Page (`/`):**
+  - **Hero Section** — headline, CTAs, feature highlights, and an interactive **JEE / NEET Exam Blueprint** preview card powered by `AppContext` (displays subject weightage bars and learning loop steps).
+  - **Features Section** — responsive 1/2/3-column grid highlighting planned platform workflows.
+  - **About Section** — philosophy, target stages (Class 11, Class 12, Droppers), and core principles.
+  - **Call-to-Action Section** — direct inquiry (`mailto:`) and track review links.
+- **Routing & Error Handling:**
+  - Client-side routing via `BrowserRouter` (`/` and wildcard `*`).
+  - Smooth scroll handling for hash links (`/#features`, `/#about`, `/#get-started`) in `MainLayout`.
+  - Dedicated **404 Not Found** page (`NotFoundPage`) with shared `Navbar` and `Footer`.
+- **API-Ready Architecture:**
+  - Minimal `fetch` wrapper in `src/services/apiClient.js` configured via `VITE_API_BASE_URL` (no backend endpoints wired yet).
+  - Shared UI state context in `src/context/AppContext.jsx` (currently manages the active `selectedTrack` preview).
+
+## Folder Structure
+
+```text
+Vidhya-thrive/
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── .gitignore
+├── .env.example
+├── README.md
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── index.css
+    ├── assets/
+    │   └── README.md
+    ├── components/
+    │   ├── common/
+    │   │   ├── Button.jsx
+    │   │   ├── Container.jsx
+    │   │   ├── Icons.jsx
+    │   │   └── SectionHeading.jsx
+    │   ├── home/
+    │   │   ├── AboutSection.jsx
+    │   │   ├── CtaSection.jsx
+    │   │   ├── FeaturesSection.jsx
+    │   │   └── HeroSection.jsx
+    │   └── layout/
+    │       ├── Footer.jsx
+    │       └── Navbar.jsx
+    ├── context/
+    │   └── AppContext.jsx
+    ├── hooks/
+    │   └── useScrolled.js
+    ├── layouts/
+    │   └── MainLayout.jsx
+    ├── pages/
+    │   ├── HomePage.jsx
+    │   └── NotFoundPage.jsx
+    ├── routes/
+    │   └── AppRoutes.jsx
+    ├── services/
+    │   └── apiClient.js
+    └── utils/
+        ├── cn.js
+        └── constants.js
 ```
 
-## Available Scripts
+## Installation & Setup
 
-- `npm run dev` — Start the local Vite development server
-- `npm run build` — Build the production bundle into `dist/`
-- `npm run preview` — Preview the production build locally
+### Prerequisites
+- Node.js (verified with `v24.13.0`)
+- npm (verified with `11.6.2`)
+
+### Steps
+1. Clone the repository and enter the project directory:
+   ```bash
+   git clone https://github.com/shyamnit17-ui/Vidhya-thrive.git
+   cd Vidhya-thrive
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+   > **Windows PowerShell note:** If script execution policy blocks `npm.ps1`, use `npm.cmd` instead (e.g., `npm.cmd install`, `npm.cmd run dev`).
+3. *(Optional for future backend integration)* Copy the environment template:
+   ```bash
+   cp .env.example .env
+   ```
+   On PowerShell:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173/` in your browser.
+
+## Available Commands
+
+### Frontend
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Vite development server on port `5173` |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+
+### Backend
+No backend service is present yet. Backend commands will be documented here once backend development begins.
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` when configuring the future backend API URL:
+Use `.env.example` as a reference. Never commit `.env` files, credentials, or secrets.
 
-```bash
-VITE_API_BASE_URL=http://localhost:5000/api
-```
+| Variable | Purpose | Placeholder / Example |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | Base URL for the future Vidhya Thrive backend API (used by `src/services/apiClient.js`) | `http://localhost:5000/api` |
 
-Never commit `.env` files or secrets to the repository.
+## API Endpoints
+
+No backend API endpoints are implemented yet. Endpoints will be documented here as they are built.
+
+## Known Limitations & Pending Features
+
+### Known Limitations
+- Frontend only — no backend server, database, or live data persistence is connected.
+- No authentication, signup, login, or user accounts exist yet.
+- The contact CTA uses a static `mailto:` link rather than a backend-connected form.
+- Interactive study modules, practice sets, mock tests, and analytics described in the landing page copy are not implemented yet.
+- Automated visual browser verification (desktop/tablet/mobile screenshots and live console inspection) has not yet been run because Chrome remote debugging was not enabled in the verification environment.
+
+### Pending Features (Upcoming Phases)
+- Additional frontend pages and interactive learning workflows.
+- Backend API server and database integration.
+- User authentication and role/session management.
+- Study modules, daily practice problems (DPPs), revision cycles, and progress tracking.
+- Automated testing and linting setup.
+
+## Documentation Policy
+
+`README.md` is updated alongside every development phase to reflect only implemented features, current architecture, accurate setup commands, environment variable placeholders, and known limitations.
