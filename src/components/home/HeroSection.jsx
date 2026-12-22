@@ -138,30 +138,16 @@ export function HeroSection() {
               </div>
 
               {/* Subject Breakdown */}
-              <div className="mt-6 space-y-4">
+              <div className="mt-6 space-y-3">
                 {activeTrack.subjects.map((subject) => (
                   <div
                     key={subject.name}
                     className="rounded-2xl border border-line bg-canvas p-3.5"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-semibold text-ink">
-                        {subject.name}
-                      </span>
-                      <span className="tabular-nums text-xs font-semibold text-ink-muted">
-                        {subject.share}% weightage
-                      </span>
-                    </div>
+                    <span className="font-display text-sm font-semibold text-ink">
+                      {subject.name}
+                    </span>
                     <p className="mt-1 text-xs text-ink-muted">{subject.focus}</p>
-                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-line">
-                      <div
-                        className={cn(
-                          'h-full rounded-full transition-all duration-300',
-                          isNeet ? 'bg-growth-600' : 'bg-brand-600'
-                        )}
-                        style={{ width: `${subject.share}%` }}
-                      />
-                    </div>
                   </div>
                 ))}
               </div>

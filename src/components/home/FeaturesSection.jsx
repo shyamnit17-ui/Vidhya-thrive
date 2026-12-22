@@ -29,13 +29,20 @@ export function FeaturesSection() {
               key={feature.id}
               className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-soft sm:p-7"
             >
-              <div
-                className={cn(
-                  'inline-flex h-12 w-12 items-center justify-center rounded-xl ring-1',
-                  ACCENT_CLASSES[feature.accent] || ACCENT_CLASSES.brand
+              <div className="flex items-start justify-between gap-3">
+                <div
+                  className={cn(
+                    'inline-flex h-12 w-12 items-center justify-center rounded-xl ring-1',
+                    ACCENT_CLASSES[feature.accent] || ACCENT_CLASSES.brand
+                  )}
+                >
+                  <Icon name={feature.icon} className="h-6 w-6" />
+                </div>
+                {feature.status && (
+                  <span className="inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-2.5 py-0.5 text-[11px] font-semibold text-accent-700">
+                    {feature.status}
+                  </span>
                 )}
-              >
-                <Icon name={feature.icon} className="h-6 w-6" />
               </div>
 
               <h3 className="mt-5 font-display text-lg font-bold text-ink">

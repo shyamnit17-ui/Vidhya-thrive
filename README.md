@@ -23,8 +23,8 @@ An educational web application for JEE and NEET aspirants — built for conceptu
   - `Footer` — responsive 4-column layout with navigation links, exam track switcher links, contact link, and dynamic copyright year.
   - `Container`, `SectionHeading`, `BrandLogo`, and `Icon`.
 - **Responsive Landing Page (`/`):**
-  - **Hero Section** — headline, CTAs, feature highlights, and an interactive **JEE / NEET Exam Blueprint** preview card powered by `AppContext` (displays subject weightage bars and learning loop steps).
-  - **Features Section** — responsive 1/2/3-column grid highlighting planned platform workflows.
+  - **Hero Section** — headline, CTAs, feature highlights, and an interactive **JEE / NEET Exam Blueprint** preview card powered by `AppContext` (shows Physics, Chemistry, Maths for JEE; Physics, Chemistry, Biology for NEET; and learning loop steps, with no unverified weightage figures).
+  - **Features Section** — responsive 1/2/3-column grid highlighting platform workflows; unbuilt features are labeled `Coming soon`.
   - **About Section** — philosophy, target stages (Class 11, Class 12, Droppers), and core principles.
   - **Call-to-Action Section** — direct inquiry (`mailto:`) and track review links.
 - **Routing & Error Handling:**

@@ -21,22 +21,19 @@ export const EXAM_TRACKS = {
     badge: 'Engineering Track',
     accent: 'brand',
     summary:
-      'Build problem-solving depth across Physics, Chemistry, and Mathematics with multi-concept drills and structured revision.',
+      'Build problem-solving depth across Physics, Chemistry, and Maths with multi-concept drills and structured revision.',
     subjects: [
       {
         name: 'Physics',
         focus: 'Mechanics, Electromagnetism, Optics & Modern Physics',
-        share: 34,
       },
       {
         name: 'Chemistry',
         focus: 'Physical, Organic Mechanisms & Inorganic NCERT Mastery',
-        share: 33,
       },
       {
-        name: 'Mathematics',
+        name: 'Maths',
         focus: 'Calculus, Coordinate Geometry, Algebra & Vectors',
-        share: 33,
       },
     ],
     milestones: ['Concept Notes', 'Daily DPPs', 'PYQ Patterns', 'Mock Reviews'],
@@ -48,22 +45,19 @@ export const EXAM_TRACKS = {
     badge: 'Medical Track',
     accent: 'growth',
     summary:
-      'Master NCERT line-by-line recall and high-accuracy MCQ execution across Biology, Chemistry, and Physics.',
+      'Master NCERT line-by-line recall and high-accuracy MCQ execution across Physics, Chemistry, and Biology.',
     subjects: [
       {
-        name: 'Biology',
-        focus: 'Botany & Zoology with NCERT diagrams and assertion drills',
-        share: 50,
+        name: 'Physics',
+        focus: 'Concept-first numericals for speed and error reduction',
       },
       {
         name: 'Chemistry',
         focus: 'NCERT Inorganic, Organic Reactions & Physical Numericals',
-        share: 25,
       },
       {
-        name: 'Physics',
-        focus: 'Concept-first numericals for speed and error reduction',
-        share: 25,
+        name: 'Biology',
+        focus: 'Botany & Zoology with NCERT diagrams and assertion drills',
       },
     ],
     milestones: ['NCERT Maps', 'Daily MCQs', 'Error Logs', 'Full Tests'],
@@ -78,6 +72,7 @@ export const FEATURES = [
     description:
       'Topic-by-topic lessons designed around NCERT foundations and advanced exam patterns so nothing feels rushed or fragmented.',
     accent: 'brand',
+    status: 'Coming soon',
   },
   {
     id: 'daily-practice',
@@ -86,6 +81,7 @@ export const FEATURES = [
     description:
       'Graduated problem sets that move from core recall to exam-level application, keeping daily consistency effortless.',
     accent: 'accent',
+    status: 'Coming soon',
   },
   {
     id: 'revision-loops',
@@ -94,6 +90,7 @@ export const FEATURES = [
     description:
       'Built-in review checkpoints help students revisit weak chapters before forgetting sets in across Class 11 and 12 syllabi.',
     accent: 'growth',
+    status: 'Coming soon',
   },
   {
     id: 'error-tracking',
@@ -102,6 +99,7 @@ export const FEATURES = [
     description:
       'Separate conceptual gaps from calculation slips and time pressure so every practice session yields measurable improvement.',
     accent: 'brand',
+    status: 'Coming soon',
   },
   {
     id: 'balanced-tracks',
@@ -110,6 +108,7 @@ export const FEATURES = [
     description:
       'Tailored subject emphasis for engineering and medical aspirants without forcing both exams into the same generic routine.',
     accent: 'growth',
+    status: 'Coming soon',
   },
   {
     id: 'calm-interface',
