@@ -2,7 +2,7 @@
 
 An educational web application for JEE and NEET aspirants — built for conceptual clarity, structured practice, and calm exam readiness.
 
-> **Current Phase:** Frontend Foundation (`v0.1.0`) — responsive marketing/landing frontend and scalable React architecture. Backend, database, and authentication are not implemented yet.
+> **Current Phase:** Phase 2 — Frontend Learning Pages (`v0.1.0`) — responsive landing page plus sample-data study flow (`Subjects → Chapter List → Chapter Overview → Topic Revision`). Backend, database, authentication, and quizzes are not implemented yet.
 
 ## Tech Stack
 
@@ -28,9 +28,15 @@ An educational web application for JEE and NEET aspirants — built for conceptu
   - **About Section** — philosophy, target stages (Class 11, Class 12, Droppers), and core principles.
   - **Call-to-Action Section** — direct inquiry (`mailto:`) and track review links.
 - **Routing & Error Handling:**
-  - Client-side routing via `BrowserRouter` (`/` and wildcard `*`).
+  - Client-side routing via `BrowserRouter` (`/`, `/subjects`, `/subjects/:subjectId`, `/subjects/:subjectId/chapters/:chapterId`, `/subjects/:subjectId/chapters/:chapterId/topics/:topicId`, and wildcard `*`).
   - Smooth scroll handling for hash links (`/#features`, `/#about`, `/#get-started`) in `MainLayout`.
-  - Dedicated **404 Not Found** page (`NotFoundPage`) with shared `Navbar` and `Footer`.
+  - Dedicated **404 Not Found** page (`NotFoundPage`) with shared `Navbar` and `Footer`; invalid subject, chapter, or topic IDs render `NotFoundPage`.
+- **Learning Flow (Phase 2 — Sample Content Only):**
+  - Linked from **Start Learning** in `Navbar` to `/subjects`.
+  - **Subjects (`/subjects`)** — follows the active JEE/NEET selection (`AppContext`) with a track toggle (`Physics`, `Chemistry`, `Maths` for JEE; `Physics`, `Chemistry`, `Biology` for NEET).
+  - **Chapter List (`/subjects/:subjectId`)** and **Chapter Overview (`/subjects/:subjectId/chapters/:chapterId`)** — display chapter summary, focus points, and topics.
+  - **Topic Revision (`/subjects/:subjectId/chapters/:chapterId/topics/:topicId`)** — renders title, theory paragraphs, formulas, diagram/video placeholders, previous/next topic navigation, and a disabled `Quiz coming soon` button (plain JSX only, no `dangerouslySetInnerHTML`).
+  - All mock content lives in `src/data/learningData.js` (1 chapter per subject, 2 short topics each) and is labeled as **Sample content**.
 - **API-Ready Architecture:**
   - Minimal `fetch` wrapper in `src/services/apiClient.js` configured via `VITE_API_BASE_URL` (no backend endpoints wired yet).
   - Shared UI state context in `src/context/AppContext.jsx` (currently manages the active `selectedTrack` preview).
@@ -70,13 +76,19 @@ Vidhya-thrive/
     │       └── Navbar.jsx
     ├── context/
     │   └── AppContext.jsx
+    ├── data/
+    │   └── learningData.js
     ├── hooks/
     │   └── useScrolled.js
     ├── layouts/
     │   └── MainLayout.jsx
     ├── pages/
+    │   ├── ChapterListPage.jsx
+    │   ├── ChapterOverviewPage.jsx
     │   ├── HomePage.jsx
-    │   └── NotFoundPage.jsx
+    │   ├── NotFoundPage.jsx
+    │   ├── SubjectsPage.jsx
+    │   └── TopicRevisionPage.jsx
     ├── routes/
     │   └── AppRoutes.jsx
     ├── services/
@@ -147,7 +159,8 @@ No backend API endpoints are implemented yet. Endpoints will be documented here 
 - Frontend only — no backend server, database, or live data persistence is connected.
 - No authentication, signup, login, or user accounts exist yet.
 - The contact CTA uses a static `mailto:` link rather than a backend-connected form.
-- Interactive study modules, practice sets, mock tests, and analytics described in the landing page copy are not implemented yet.
+- Learning pages currently display mock sample content from `src/data/learningData.js` (1 chapter per subject, 2 topics per chapter) with diagram/video placeholders and a disabled `Quiz coming soon` button.
+- Interactive quizzes, real practice sets, mock tests, and analytics described in the landing page copy are not implemented yet.
 - Automated visual browser verification (desktop/tablet/mobile screenshots and live console inspection) has not yet been run because Chrome remote debugging was not enabled in the verification environment.
 
 ### Pending Features (Upcoming Phases)

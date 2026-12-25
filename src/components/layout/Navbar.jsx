@@ -85,7 +85,7 @@ export function Navbar() {
 
           {/* Desktop CTA */}
           <div className="hidden items-center gap-3 md:flex">
-            <Button to="/#get-started" variant="primary" size="sm">
+            <Button to="/subjects" variant="primary" size="sm">
               Start Learning
               <Icon name="arrowRight" className="h-4 w-4" />
             </Button>
@@ -132,7 +132,7 @@ export function Navbar() {
             ))}
             <div className="mt-3 border-t border-line pt-3">
               <Button
-                to="/#get-started"
+                to="/subjects"
                 variant="primary"
                 size="md"
                 className="w-full"

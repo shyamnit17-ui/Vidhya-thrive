@@ -13,7 +13,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden border-b border-line bg-gradient-to-b from-brand-50/70 via-canvas to-canvas py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-b border-line bg-gradient-to-b from-brand-50/70 via-canvas to-canvas pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pt-12 lg:pb-20"
     >
       {/* Decorative subtle pattern */}
       <div
@@ -36,14 +36,15 @@ export function HeroSection() {
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-brand-950 sm:text-5xl lg:text-6xl">
               Master concepts with{' '}
               <span className="text-brand-700">clarity</span>. Thrive under{' '}
-              <span className="relative inline-block">
-                <span className="relative z-10 text-growth-700">exam pressure</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-1 left-0 right-0 -z-0 h-3 rounded bg-accent-200/70"
-                />
+              <span className="whitespace-nowrap">
+                <span className="relative inline-block">
+                  <span className="relative z-10 text-growth-700">exam pressure</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-1 left-0 right-0 -z-0 h-3 rounded bg-accent-200/70"
+                  />
+                </span>.
               </span>
-              .
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
