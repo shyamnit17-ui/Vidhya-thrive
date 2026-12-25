@@ -39,7 +39,7 @@ An educational web application for JEE and NEET aspirants — built for conceptu
   - All mock content lives in `src/data/learningData.js` (1 chapter per subject, 2 short topics each) and is labeled as **Sample content**.
 - **API-Ready Architecture:**
   - Minimal `fetch` wrapper in `src/services/apiClient.js` configured via `VITE_API_BASE_URL` (no backend endpoints wired yet).
-  - Shared UI state context in `src/context/AppContext.jsx` (currently manages the active `selectedTrack` preview).
+  - Shared UI state context in `src/context/AppContext.jsx` (persists `selectedTrack` as `jee` or `neet` in `localStorage` with storage error handling, defaults to `jee`, and syncs from Biology/Maths URLs).
 
 ## Folder Structure
 
