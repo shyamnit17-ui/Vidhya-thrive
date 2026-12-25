@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { getTopicByIds, SAMPLE_NOTICE } from '../data/learningData.js';
+import { hasQuizForTopic } from '../data/quizData.js';
 import { Container } from '../components/common/Container.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Icon } from '../components/common/Icons.jsx';
@@ -16,6 +17,9 @@ export function TopicRevisionPage() {
   if (!subject || !chapter || !topic) {
     return <NotFoundPage />;
   }
+
+  const quizAvailable = hasQuizForTopic(subject.id, chapter.id, topic.id);
+  const quizUrl = `/subjects/${subject.id}/chapters/${chapter.id}/topics/${topic.id}/quiz`;
 
   return (
     <section className="py-12 sm:py-16">
@@ -115,19 +119,28 @@ export function TopicRevisionPage() {
           </div>
         </div>
 
-        {/* Disabled Quiz CTA */}
+        {/* Topic Quiz CTA */}
         <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-display text-base font-bold text-ink">
               Topic Practice Quiz
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
-              Interactive quizzes will be added in an upcoming phase.
+              {quizAvailable
+                ? 'Practice this topic with 3 sample MCQs and instant explanations.'
+                : 'Interactive quizzes will be added in an upcoming phase.'}
             </p>
           </div>
-          <Button variant="secondary" size="md" disabled>
-            Quiz coming soon
-          </Button>
+          {quizAvailable ? (
+            <Button to={quizUrl} variant="primary" size="md">
+              Start Quiz
+              <Icon name="arrowRight" className="h-4 w-4" />
+            </Button>
+          ) : (
+            <Button variant="secondary" size="md" disabled>
+              Quiz coming soon
+            </Button>
+          )}
         </div>
 
         {/* Previous / Next Navigation */}

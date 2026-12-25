@@ -5,6 +5,7 @@ import { SubjectsPage } from '../pages/SubjectsPage.jsx';
 import { ChapterListPage } from '../pages/ChapterListPage.jsx';
 import { ChapterOverviewPage } from '../pages/ChapterOverviewPage.jsx';
 import { TopicRevisionPage } from '../pages/TopicRevisionPage.jsx';
+import { TopicQuizPage } from '../pages/TopicQuizPage.jsx';
 import { NotFoundPage } from '../pages/NotFoundPage.jsx';
 
 export function AppRoutes() {
@@ -21,6 +22,10 @@ export function AppRoutes() {
         <Route
           path="/subjects/:subjectId/chapters/:chapterId/topics/:topicId"
           element={<TopicRevisionPage />}
+        />
+        <Route
+          path="/subjects/:subjectId/chapters/:chapterId/topics/:topicId/quiz"
+          element={<TopicQuizPage />}
         />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -10,7 +10,7 @@ import { SectionHeading } from '../components/common/SectionHeading.jsx';
 const ACCENT_CLASSES = {
   brand: 'bg-brand-50 text-brand-700 ring-brand-100 dark:text-brand-300',
   accent: 'bg-accent-50 text-accent-700 ring-accent-100 dark:text-accent-300',
-  growth: 'bg-growth-50 text-growth-700 ring-growth-100 dark:text-growth-200',
+  growth: 'bg-growth-50 text-growth-700 ring-growth-100 dark:bg-teal-900/50 dark:text-teal-300 dark:ring-teal-500/40',
 };
 
 export function SubjectsPage() {
