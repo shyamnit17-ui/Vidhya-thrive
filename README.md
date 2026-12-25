@@ -2,7 +2,7 @@
 
 An educational web application for JEE and NEET aspirants — built for conceptual clarity, structured practice, and calm exam readiness.
 
-> **Current Phase:** Phase 3 — Topic Quizzes (`v0.1.0`) — responsive landing page, sample-data learning flow, and client-side sample MCQ quizzes for two topics. Backend, database, and authentication are not implemented yet.
+> **Current Phase:** Phase 4 — Express Backend Foundation (`v0.1.0`) — React frontend with sample learning/quiz flow plus a standalone Express API foundation (`GET /api/health`). Database, authentication, and quiz/content APIs are not implemented yet.
 
 ## Tech Stack
 
@@ -13,6 +13,7 @@ An educational web application for JEE and NEET aspirants — built for conceptu
 - **Routing:** React Router v7 (`^7.5.0`)
 - **Icons:** Lightweight inline SVG components (no third-party icon library)
 - **Fonts:** `Plus Jakarta Sans` and `Inter` (loaded via Google Fonts)
+- **Backend Foundation (`server/`):** Express 5 (`^5.1.0`), `cors` (`^2.8.5`), `helmet` (`^8.1.0`), `express-rate-limit` (`^7.5.0`)
 
 ## Implemented Features (Phase 1 — Frontend Foundation)
 
@@ -43,8 +44,11 @@ An educational web application for JEE and NEET aspirants — built for conceptu
   - One question at a time with progress bar, `Previous`/`Next`, answer locking on `Submit Answer` with instant explanation, optional skipping, and `Finish` results view (`Total`, `Attempted`, `Correct`, `Incorrect`, `Unattempted`, full review, `Retry Quiz`, and `Back to Topic`).
   - **Important:** Correct answers and explanations are stored client-side temporarily for preview only and must move server-side before real assessments are enabled.
 - **API-Ready Architecture:**
-  - Minimal `fetch` wrapper in `src/services/apiClient.js` configured via `VITE_API_BASE_URL` (no backend endpoints wired yet).
+  - Minimal `fetch` wrapper in `src/services/apiClient.js` configured via `VITE_API_BASE_URL` (no backend endpoints wired to the frontend yet).
   - Shared UI state context in `src/context/AppContext.jsx` (persists `selectedTrack` as `jee` or `neet` in `localStorage` with storage error handling, defaults to `jee`, and syncs from Biology/Maths URLs).
+- **Express Backend Foundation (Phase 4 — `server/`):**
+  - Standalone Node.js ESM Express server in `server/` with `helmet`, CORS restricted to `CLIENT_ORIGIN` (default `http://localhost:5173`), rate limiting (100 req / 15 min), JSON body size limit (`100kb`), JSON 404 handler, and central error handler that hides stack traces.
+  - Exposes `GET /api/health`. No database, auth, or quiz APIs yet.
 
 ## Folder Structure
 
@@ -57,6 +61,18 @@ Vidhya-thrive/
 ├── .gitignore
 ├── .env.example
 ├── README.md
+├── server/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .env.example
+│   └── src/
+│       ├── app.js
+│       ├── server.js
+│       ├── middleware/
+│       │   ├── errorHandler.js
+│       │   └── notFound.js
+│       └── routes/
+│           └── healthRoutes.js
 ├── public/
 │   └── favicon.svg
 └── src/
@@ -137,34 +153,64 @@ Vidhya-thrive/
    ```
    Open `http://localhost:5173/` in your browser.
 
+### Backend (`server/`)
+1. Install backend dependencies:
+   ```bash
+   cd server
+   npm install
+   ```
+   *(Or from the repo root: `npm --prefix server install`; on PowerShell use `npm.cmd`.)*
+2. Optional: copy the environment template:
+   ```bash
+   cp server/.env.example server/.env
+   ```
+   On PowerShell:
+   ```powershell
+   Copy-Item server\.env.example server\.env
+   ```
+3. Start the API server:
+   ```bash
+   npm run dev   # auto-reloads with node --watch
+   # or
+   npm start
+   ```
+   Runs at `http://localhost:5000` by default.
+
 ## Available Commands
 
-### Frontend
+### Frontend (repo root)
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the local Vite development server on port `5173` |
 | `npm run build` | Build the production bundle into `dist/` |
 | `npm run preview` | Preview the production build locally |
 
-### Backend
-No backend service is present yet. Backend commands will be documented here once backend development begins.
+### Backend (`server/`)
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Express API with `node --watch` (loads `server/.env` if present) |
+| `npm start` | Start the Express API (loads `server/.env` if present) |
 
 ## Environment Variables
 
-Use `.env.example` as a reference. Never commit `.env` files, credentials, or secrets.
+Use `.env.example` and `server/.env.example` as references. Never commit `.env` files, credentials, or secrets.
 
-| Variable | Purpose | Placeholder / Example |
-| --- | --- | --- |
-| `VITE_API_BASE_URL` | Base URL for the future Vidhya Thrive backend API (used by `src/services/apiClient.js`) | `http://localhost:5000/api` |
+| File | Variable | Purpose | Placeholder / Example |
+| --- | --- | --- | --- |
+| `.env` | `VITE_API_BASE_URL` | Base URL for the future frontend API client (`src/services/apiClient.js`) | `http://localhost:5000/api` |
+| `server/.env` | `PORT` | Port the Express server listens on | `5000` |
+| `server/.env` | `CLIENT_ORIGIN` | Allowed CORS origin for frontend requests | `http://localhost:5173` |
 
 ## API Endpoints
 
-No backend API endpoints are implemented yet. Endpoints will be documented here as they are built.
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Returns `{ status: "ok", service: "vidhya-thrive-api", timestamp }` (`200 OK`). Unknown routes return JSON `404`. |
 
 ## Known Limitations & Pending Features
 
 ### Known Limitations
-- Frontend only — no backend server, database, or live data persistence is connected.
+- Backend (`server/`) currently provides only `GET /api/health` and security/error middleware; no database, authentication, or content/quiz APIs are connected yet, and the frontend is not wired to the backend.
 - No authentication, signup, login, or user accounts exist yet.
 - The contact CTA uses a static `mailto:` link rather than a backend-connected form.
 - Learning pages display mock sample content from `src/data/learningData.js` (1 chapter per subject, 2 topics per chapter) with diagram/video placeholders.
