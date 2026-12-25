@@ -7,10 +7,10 @@ export function NotFoundPage() {
     <section className="flex min-h-[calc(100vh-12rem)] items-center py-20 sm:py-28">
       <Container>
         <div className="mx-auto max-w-lg text-center">
-          <p className="inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-3.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-accent-700">
+          <p className="inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-3.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-accent-700 dark:text-accent-300">
             Error 404
           </p>
-          <h1 className="mt-5 font-display text-5xl font-extrabold tracking-tight text-brand-950 sm:text-6xl">
+          <h1 className="mt-5 font-display text-5xl font-extrabold tracking-tight text-brand-950 dark:text-ink sm:text-6xl">
             Page not found
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">

@@ -18,7 +18,7 @@ export function ChapterListPage() {
     <section className="py-12 sm:py-16">
       <Container>
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-          <Link to="/subjects" className="hover:text-brand-700">
+          <Link to="/subjects" className="hover:text-brand-700 dark:hover:text-brand-300">
             Subjects
           </Link>
           <span aria-hidden="true">/</span>
@@ -32,7 +32,7 @@ export function ChapterListPage() {
           description={subject.description}
         />
 
-        <p className="mt-6 rounded-xl border border-accent-200 bg-accent-50 px-4 py-2.5 text-xs font-medium text-accent-700 sm:text-sm">
+        <p className="mt-6 rounded-xl border border-accent-200 bg-accent-50 px-4 py-2.5 text-xs font-medium text-accent-700 dark:text-accent-300 sm:text-sm">
           {SAMPLE_NOTICE}
         </p>
 
@@ -59,7 +59,7 @@ export function ChapterListPage() {
                 {chapter.summary}
               </p>
 
-              <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-semibold text-brand-700">
+              <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-semibold text-brand-700 dark:text-brand-300">
                 <span className="text-ink-muted">{chapter.topics.length} topics</span>
                 <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
                   Open overview

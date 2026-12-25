@@ -16,7 +16,7 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <BrandLogo className="h-9 w-9 shrink-0" />
-              <span className="font-display text-lg font-bold tracking-tight text-brand-900">
+              <span className="font-display text-lg font-bold tracking-tight text-brand-900 dark:text-ink">
                 {APP_CONFIG.name}
               </span>
             </Link>
@@ -39,7 +39,7 @@ export function Footer() {
                       onClick={() => {
                         if (link.track) setSelectedTrack(link.track);
                       }}
-                      className="text-sm text-ink-muted transition-colors hover:text-brand-700"
+                      className="text-sm text-ink-muted transition-colors hover:text-brand-700 dark:hover:text-brand-300"
                     >
                       {link.label}
                     </Link>
@@ -58,7 +58,7 @@ export function Footer() {
             </p>
             <a
               href={`mailto:${APP_CONFIG.contactEmail}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand-700 transition-colors hover:text-brand-900"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand-700 transition-colors hover:text-brand-900 dark:text-brand-300 dark:hover:text-ink"
             >
               <Icon name="mail" className="h-4 w-4" />
               {APP_CONFIG.contactEmail}

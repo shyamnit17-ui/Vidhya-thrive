@@ -10,7 +10,7 @@ export function CtaSection() {
       className="scroll-mt-20 bg-canvas py-16 sm:py-24"
     >
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-brand-900 px-6 py-14 text-center shadow-card sm:px-12 sm:py-20">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-900 px-6 py-14 text-center shadow-card dark:border dark:border-line sm:px-12 sm:py-20">
           {/* Subtle decorative glows */}
           <div
             aria-hidden="true"

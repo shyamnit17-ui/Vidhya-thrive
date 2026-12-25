@@ -5,9 +5,9 @@ import { Icon } from '../common/Icons.jsx';
 import { SectionHeading } from '../common/SectionHeading.jsx';
 
 const ACCENT_CLASSES = {
-  brand: 'bg-brand-50 text-brand-700 ring-brand-100',
-  accent: 'bg-accent-50 text-accent-700 ring-accent-100',
-  growth: 'bg-growth-50 text-growth-700 ring-growth-100',
+  brand: 'bg-brand-50 text-brand-700 ring-brand-100 dark:text-brand-300',
+  accent: 'bg-accent-50 text-accent-700 ring-accent-100 dark:text-accent-300',
+  growth: 'bg-growth-50 text-growth-700 ring-growth-100 dark:text-growth-200',
 };
 
 export function FeaturesSection() {
@@ -39,7 +39,7 @@ export function FeaturesSection() {
                   <Icon name={feature.icon} className="h-6 w-6" />
                 </div>
                 {feature.status && (
-                  <span className="inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-2.5 py-0.5 text-[11px] font-semibold text-accent-700">
+                  <span className="inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-2.5 py-0.5 text-[11px] font-semibold text-accent-700 dark:text-accent-300">
                     {feature.status}
                   </span>
                 )}

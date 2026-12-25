@@ -9,6 +9,24 @@
     />
     <title>Vidhya Thrive — JEE &amp; NEET Learning Platform</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vidhya-thrive-theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,7 +34,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-canvas text-ink antialiased selection:bg-accent-100 selection:text-brand-900">
+  <body class="bg-canvas text-ink antialiased selection:bg-accent-100 selection:text-brand-900 dark:selection:bg-accent-500/30 dark:selection:text-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

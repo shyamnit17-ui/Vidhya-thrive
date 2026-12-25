@@ -16,10 +16,10 @@ An educational web application for JEE and NEET aspirants — built for conceptu
 
 ## Implemented Features (Phase 1 — Frontend Foundation)
 
-- **Design System:** Semantic color tokens (`brand`, `accent`, `growth`, `canvas`, `surface`, `ink`), typography scale, focus-visible outlines, subtle shadows, and `prefers-reduced-motion` support in `src/index.css`.
+- **Design System:** Semantic color tokens (`brand`, `accent`, `growth`, `canvas`, `surface`, `ink`), typography scale, focus-visible outlines, subtle shadows, light/dark theme overrides (via `@custom-variant dark` and `html.dark`), and `prefers-reduced-motion` support in `src/index.css`. Dark theme follows system preference on first visit, persists in `localStorage` with error handling, and applies before first paint via an inline script in `index.html`.
 - **Reusable Components:**
   - `Button` — supports `primary`, `accent`, `secondary`, `ghost`, and `outlineLight` variants across `sm`, `md`, and `lg` sizes, rendering as `<button>`, React Router `<Link>`, or `<a>`.
-  - `Navbar` — sticky scroll-aware header with active section highlighting, accessible mobile menu drawer (`aria-expanded`, closes on route change and `Escape`), and skip-to-content support via `MainLayout`.
+  - `Navbar` — sticky scroll-aware header with active section highlighting, accessible theme toggle in desktop navbar and mobile header (`useTheme`), accessible mobile menu drawer (`aria-expanded`, closes on route change and `Escape`), and skip-to-content support via `MainLayout`.
   - `Footer` — responsive 4-column layout with navigation links, exam track switcher links, contact link, and dynamic copyright year.
   - `Container`, `SectionHeading`, `BrandLogo`, and `Icon`.
 - **Responsive Landing Page (`/`):**
@@ -79,7 +79,8 @@ Vidhya-thrive/
     ├── data/
     │   └── learningData.js
     ├── hooks/
-    │   └── useScrolled.js
+    │   ├── useScrolled.js
+    │   └── useTheme.js
     ├── layouts/
     │   └── MainLayout.jsx
     ├── pages/

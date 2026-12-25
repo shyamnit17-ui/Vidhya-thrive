@@ -8,9 +8,9 @@ import { Icon } from '../components/common/Icons.jsx';
 import { SectionHeading } from '../components/common/SectionHeading.jsx';
 
 const ACCENT_CLASSES = {
-  brand: 'bg-brand-50 text-brand-700 ring-brand-100',
-  accent: 'bg-accent-50 text-accent-700 ring-accent-100',
-  growth: 'bg-growth-50 text-growth-700 ring-growth-100',
+  brand: 'bg-brand-50 text-brand-700 ring-brand-100 dark:text-brand-300',
+  accent: 'bg-accent-50 text-accent-700 ring-accent-100 dark:text-accent-300',
+  growth: 'bg-growth-50 text-growth-700 ring-growth-100 dark:text-growth-200',
 };
 
 export function SubjectsPage() {
@@ -59,7 +59,7 @@ export function SubjectsPage() {
           </div>
         </div>
 
-        <p className="mt-6 rounded-xl border border-accent-200 bg-accent-50 px-4 py-2.5 text-xs font-medium text-accent-700 sm:text-sm">
+        <p className="mt-6 rounded-xl border border-accent-200 bg-accent-50 px-4 py-2.5 text-xs font-medium text-accent-700 dark:text-accent-300 sm:text-sm">
           {SAMPLE_NOTICE}
         </p>
 
@@ -96,7 +96,7 @@ export function SubjectsPage() {
                   {subject.description}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-semibold text-brand-700">
+                <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-semibold text-brand-700 dark:text-brand-300">
                   <span className="text-ink-muted">
                     {subject.chapters.length} chapter · {topicCount} topics
                   </span>

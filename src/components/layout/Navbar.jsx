@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useScrolled } from '../../hooks/useScrolled.js';
+import { useTheme } from '../../hooks/useTheme.js';
 import { APP_CONFIG, NAV_LINKS } from '../../utils/constants.js';
 import { cn } from '../../utils/cn.js';
 import { Button } from '../common/Button.jsx';
@@ -10,7 +11,9 @@ import { BrandLogo, Icon } from '../common/Icons.jsx';
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isScrolled = useScrolled(12);
+  const { isDark, toggleTheme } = useTheme();
   const location = useLocation();
+  const themeLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme';
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -53,7 +56,7 @@ export function Navbar() {
           >
             <BrandLogo className="h-9 w-9 shrink-0" />
             <div className="flex flex-col">
-              <span className="font-display text-lg font-bold leading-tight tracking-tight text-brand-900">
+              <span className="font-display text-lg font-bold leading-tight tracking-tight text-brand-900 dark:text-ink">
                 {APP_CONFIG.name}
               </span>
               <span className="hidden text-[11px] font-medium leading-none tracking-wide text-ink-muted sm:block">
@@ -74,8 +77,8 @@ export function Navbar() {
                 className={cn(
                   'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
                   isLinkActive(link.to)
-                    ? 'bg-brand-50 text-brand-800'
-                    : 'text-ink-secondary hover:bg-surface-muted hover:text-brand-800'
+                    ? 'bg-brand-50 text-brand-800 dark:text-brand-200'
+                    : 'text-ink-secondary hover:bg-surface-muted hover:text-brand-800 dark:hover:text-ink'
                 )}
               >
                 {link.label}
@@ -83,25 +86,47 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden items-center gap-3 md:flex">
+          {/* Desktop Actions */}
+          <div className="hidden items-center gap-2.5 md:flex">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              aria-pressed={isDark}
+              title={themeLabel}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-muted hover:text-brand-800 dark:hover:text-ink cursor-pointer"
+            >
+              <Icon name={isDark ? 'sun' : 'moon'} className="h-4.5 w-4.5" />
+            </button>
             <Button to="/subjects" variant="primary" size="sm">
               Start Learning
               <Icon name="arrowRight" className="h-4 w-4" />
             </Button>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-muted hover:text-brand-800 md:hidden cursor-pointer"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            <Icon name={mobileMenuOpen ? 'close' : 'menu'} className="h-5 w-5" />
-          </button>
+          {/* Mobile Header Actions */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              aria-pressed={isDark}
+              title={themeLabel}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-muted hover:text-brand-800 dark:hover:text-ink cursor-pointer"
+            >
+              <Icon name={isDark ? 'sun' : 'moon'} className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-muted hover:text-brand-800 dark:hover:text-ink cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              <Icon name={mobileMenuOpen ? 'close' : 'menu'} className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </Container>
 
@@ -123,8 +148,8 @@ export function Navbar() {
                 className={cn(
                   'rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
                   isLinkActive(link.to)
-                    ? 'bg-brand-50 text-brand-800'
-                    : 'text-ink-secondary hover:bg-surface-muted hover:text-brand-800'
+                    ? 'bg-brand-50 text-brand-800 dark:text-brand-200'
+                    : 'text-ink-secondary hover:bg-surface-muted hover:text-brand-800 dark:hover:text-ink'
                 )}
               >
                 {link.label}

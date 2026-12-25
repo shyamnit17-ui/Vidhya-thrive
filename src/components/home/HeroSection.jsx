@@ -25,7 +25,7 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3.5 py-1.5 text-xs font-semibold text-accent-700 sm:text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3.5 py-1.5 text-xs font-semibold text-accent-700 dark:text-accent-300 sm:text-sm">
               <span
                 className="h-2 w-2 rounded-full bg-accent-500"
                 aria-hidden="true"
@@ -33,15 +33,15 @@ export function HeroSection() {
               Focused preparation for JEE &amp; NEET aspirants
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-brand-950 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-brand-950 dark:text-ink sm:text-5xl lg:text-6xl">
               Master concepts with{' '}
-              <span className="text-brand-700">clarity</span>. Thrive under{' '}
+              <span className="text-brand-700 dark:text-brand-300">clarity</span>. Thrive under{' '}
               <span className="whitespace-nowrap">
                 <span className="relative inline-block">
-                  <span className="relative z-10 text-growth-700">exam pressure</span>
+                  <span className="relative z-10 text-growth-700 dark:text-growth-200">exam pressure</span>
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-1 left-0 right-0 -z-0 h-3 rounded bg-accent-200/70"
+                    className="absolute bottom-1 left-0 right-0 -z-0 h-3 rounded bg-accent-200/70 dark:bg-accent-500/30"
                   />
                 </span>.
               </span>
@@ -70,7 +70,7 @@ export function HeroSection() {
               {['NCERT-aligned foundations', 'Dedicated JEE & NEET tracks', 'Built for mobile & desktop'].map(
                 (item) => (
                   <li key={item} className="inline-flex items-center gap-2">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-growth-100 text-growth-700">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-growth-100 text-growth-700 dark:text-growth-200">
                       <Icon name="check" className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </span>
                     {item}
@@ -124,8 +124,8 @@ export function HeroSection() {
                   className={cn(
                     'inline-flex rounded-full px-2.5 py-1 text-xs font-semibold',
                     isNeet
-                      ? 'bg-growth-50 text-growth-700'
-                      : 'bg-brand-50 text-brand-700'
+                      ? 'bg-growth-50 text-growth-700 dark:text-growth-200'
+                      : 'bg-brand-50 text-brand-700 dark:text-brand-300'
                   )}
                 >
                   {activeTrack.badge}
@@ -164,7 +164,7 @@ export function HeroSection() {
                       key={step}
                       className="rounded-xl bg-surface-muted px-2.5 py-2 text-center"
                     >
-                      <span className="block tabular-nums text-[10px] font-bold text-accent-700">
+                      <span className="block tabular-nums text-[10px] font-bold text-accent-700 dark:text-accent-300">
                         0{index + 1}
                       </span>
                       <span className="mt-0.5 block text-xs font-semibold text-ink-secondary">

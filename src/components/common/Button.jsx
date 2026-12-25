@@ -10,9 +10,9 @@ const VARIANT_STYLES = {
   accent:
     'bg-accent-500 text-brand-950 shadow-sm hover:bg-accent-400 active:bg-accent-600',
   secondary:
-    'bg-surface text-brand-800 border border-line-strong hover:bg-brand-50 hover:border-brand-300',
+    'bg-surface text-brand-800 border border-line-strong hover:bg-brand-50 hover:border-brand-300 dark:text-ink dark:hover:border-brand-400',
   ghost:
-    'bg-transparent text-ink-secondary hover:bg-surface-muted hover:text-brand-800',
+    'bg-transparent text-ink-secondary hover:bg-surface-muted hover:text-brand-800 dark:hover:text-ink',
   outlineLight:
     'bg-white/10 text-white border border-white/25 hover:bg-white/20',
 };

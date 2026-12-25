@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* Fonts */
@@ -51,6 +52,30 @@
   --shadow-card: 0 10px 30px -10px rgba(30, 58, 95, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
 }
 
+/* Dark theme token overrides — keeps light theme unchanged */
+html.dark {
+  color-scheme: dark;
+  --color-canvas: #0b1220;
+  --color-surface: #111c30;
+  --color-surface-muted: #1a2740;
+  --color-line: #243450;
+  --color-line-strong: #364b6e;
+  --color-ink: #f1f5f9;
+  --color-ink-secondary: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+  --color-brand-50: #152540;
+  --color-brand-100: #1e3559;
+  --color-brand-200: #2b4a7a;
+  --color-accent-50: #291f0d;
+  --color-accent-100: #3d2d11;
+  --color-accent-200: #594116;
+  --color-growth-50: #0c2627;
+  --color-growth-100: #113839;
+  --color-growth-200: #195354;
+  --shadow-soft: 0 4px 20px -4px rgba(0, 0, 0, 0.35), 0 2px 6px -2px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.5), 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -65,7 +90,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--color-brand-400);
     outline-offset: 2px;
   }
 }
@@ -74,6 +99,10 @@
 .bg-dot-pattern {
   background-image: radial-gradient(rgba(30, 58, 95, 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+.dark .bg-dot-pattern {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

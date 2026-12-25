@@ -40,7 +40,7 @@ export function AboutSection() {
                   key={stage.label}
                   className="rounded-xl border border-line bg-canvas px-4 py-3.5"
                 >
-                  <p className="font-display text-sm font-bold text-brand-800">
+                  <p className="font-display text-sm font-bold text-brand-800 dark:text-brand-300">
                     {stage.label}
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
@@ -75,7 +75,7 @@ export function AboutSection() {
             </div>
 
             <div className="mt-6 rounded-2xl border border-growth-200 bg-growth-50/70 p-6">
-              <p className="font-display text-sm font-bold uppercase tracking-wider text-growth-700">
+              <p className="font-display text-sm font-bold uppercase tracking-wider text-growth-700 dark:text-growth-200">
                 What comes next
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">

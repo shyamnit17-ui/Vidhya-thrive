@@ -25,17 +25,17 @@ export function TopicRevisionPage() {
           aria-label="Breadcrumb"
           className="mb-6 flex flex-wrap items-center gap-2 text-sm text-ink-muted"
         >
-          <Link to="/subjects" className="hover:text-brand-700">
+          <Link to="/subjects" className="hover:text-brand-700 dark:hover:text-brand-300">
             Subjects
           </Link>
           <span aria-hidden="true">/</span>
-          <Link to={`/subjects/${subject.id}`} className="hover:text-brand-700">
+          <Link to={`/subjects/${subject.id}`} className="hover:text-brand-700 dark:hover:text-brand-300">
             {subject.name}
           </Link>
           <span aria-hidden="true">/</span>
           <Link
             to={`/subjects/${subject.id}/chapters/${chapter.id}`}
-            className="hover:text-brand-700"
+            className="hover:text-brand-700 dark:hover:text-brand-300"
           >
             {chapter.title}
           </Link>
@@ -45,10 +45,10 @@ export function TopicRevisionPage() {
 
         {/* Title Header */}
         <header>
-          <span className="inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-700">
+          <span className="inline-flex items-center rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-700 dark:text-accent-300">
             Sample content
           </span>
-          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-brand-950 sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-brand-950 dark:text-ink sm:text-4xl">
             {topic.title}
           </h1>
           <p className="mt-3 text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -56,7 +56,7 @@ export function TopicRevisionPage() {
           </p>
         </header>
 
-        <p className="mt-6 rounded-xl border border-accent-200 bg-accent-50 px-4 py-2.5 text-xs font-medium text-accent-700 sm:text-sm">
+        <p className="mt-6 rounded-xl border border-accent-200 bg-accent-50 px-4 py-2.5 text-xs font-medium text-accent-700 dark:text-accent-300 sm:text-sm">
           {SAMPLE_NOTICE}
         </p>
 
@@ -81,10 +81,10 @@ export function TopicRevisionPage() {
                 key={formula.label}
                 className="rounded-xl border border-brand-100 bg-brand-50/70 p-4"
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-700">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
                   {formula.label}
                 </p>
-                <p className="mt-1.5 font-mono text-sm font-semibold text-brand-950 sm:text-base">
+                <p className="mt-1.5 font-mono text-sm font-semibold text-brand-950 dark:text-ink sm:text-base">
                   {formula.expression}
                 </p>
               </div>
@@ -96,7 +96,7 @@ export function TopicRevisionPage() {
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="flex flex-col rounded-2xl border border-dashed border-line-strong bg-surface-muted/60 p-6">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              <Icon name="compass" className="h-4 w-4 text-brand-700" />
+              <Icon name="compass" className="h-4 w-4 text-brand-700 dark:text-brand-300" />
               Diagram Placeholder
             </div>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary">
@@ -106,7 +106,7 @@ export function TopicRevisionPage() {
 
           <div className="flex flex-col rounded-2xl border border-dashed border-line-strong bg-surface-muted/60 p-6">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              <Icon name="sparkles" className="h-4 w-4 text-growth-700" />
+              <Icon name="sparkles" className="h-4 w-4 text-growth-700 dark:text-growth-200" />
               Video Placeholder
             </div>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary">
