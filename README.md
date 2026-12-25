@@ -2,7 +2,7 @@
 
 An educational web application for JEE and NEET aspirants — built for conceptual clarity, structured practice, and calm exam readiness.
 
-> **Current Phase:** Phase 4 — Express Backend Foundation (`v0.1.0`) — React frontend with sample learning/quiz flow plus a standalone Express API foundation (`GET /api/health`). Database, authentication, and quiz/content APIs are not implemented yet.
+> **Current Phase:** Phase 5 — MongoDB & Read-Only Content APIs (`v0.1.0`) — Mongoose models (`Subject`, `Chapter`, `Topic`, `Quiz`), idempotent `npm run seed`, and read-only published APIs in `server/`. No auth, scoring, write APIs, or frontend API wiring yet.
 
 ## Tech Stack
 
@@ -13,7 +13,7 @@ An educational web application for JEE and NEET aspirants — built for conceptu
 - **Routing:** React Router v7 (`^7.5.0`)
 - **Icons:** Lightweight inline SVG components (no third-party icon library)
 - **Fonts:** `Plus Jakarta Sans` and `Inter` (loaded via Google Fonts)
-- **Backend Foundation (`server/`):** Express 5 (`^5.1.0`), `cors` (`^2.8.5`), `helmet` (`^8.1.0`), `express-rate-limit` (`^7.5.0`)
+- **Backend Foundation (`server/`):** Express 5 (`^5.1.0`), Mongoose, `cors` (`^2.8.5`), `helmet` (`^8.1.0`), `express-rate-limit` (`^7.5.0`)
 
 ## Implemented Features (Phase 1 — Frontend Foundation)
 
@@ -48,7 +48,11 @@ An educational web application for JEE and NEET aspirants — built for conceptu
   - Shared UI state context in `src/context/AppContext.jsx` (persists `selectedTrack` as `jee` or `neet` in `localStorage` with storage error handling, defaults to `jee`, and syncs from Biology/Maths URLs).
 - **Express Backend Foundation (Phase 4 — `server/`):**
   - Standalone Node.js ESM Express server in `server/` with `helmet`, CORS restricted to `CLIENT_ORIGIN` (default `http://localhost:5173`), rate limiting (100 req / 15 min), JSON body size limit (`100kb`), JSON 404 handler, and central error handler that hides stack traces.
-  - Exposes `GET /api/health`. No database, auth, or quiz APIs yet.
+- **MongoDB & Read-Only APIs (Phase 5 — `server/`):**
+  - Connects via `MONGODB_URI` (`src/config/db.js`) and fails with a clear message without revealing the URI.
+  - Mongoose models (`Subject`, `Chapter`, `Topic`, `Quiz`) with validation and `published` flag; `correctIndex` and `explanation` use `select: false`.
+  - Idempotent `npm run seed` (`src/seed.js`) upserts the existing sample subjects, chapters, topics, and quizzes.
+  - Read-only endpoints for published content; quiz endpoint never returns correct answers or explanations.
 
 ## Folder Structure
 
@@ -67,11 +71,20 @@ Vidhya-thrive/
 │   ├── .env.example
 │   └── src/
 │       ├── app.js
+│       ├── seed.js
 │       ├── server.js
+│       ├── config/
+│       │   └── db.js
 │       ├── middleware/
 │       │   ├── errorHandler.js
 │       │   └── notFound.js
+│       ├── models/
+│       │   ├── Chapter.js
+│       │   ├── Quiz.js
+│       │   ├── Subject.js
+│       │   └── Topic.js
 │       └── routes/
+│           ├── contentRoutes.js
 │           └── healthRoutes.js
 ├── public/
 │   └── favicon.svg
@@ -190,6 +203,7 @@ Vidhya-thrive/
 | --- | --- |
 | `npm run dev` | Start the Express API with `node --watch` (loads `server/.env` if present) |
 | `npm start` | Start the Express API (loads `server/.env` if present) |
+| `npm run seed` | Idempotently upsert sample subjects, chapters, topics, and quizzes into MongoDB |
 
 ## Environment Variables
 
@@ -200,17 +214,23 @@ Use `.env.example` and `server/.env.example` as references. Never commit `.env` 
 | `.env` | `VITE_API_BASE_URL` | Base URL for the future frontend API client (`src/services/apiClient.js`) | `http://localhost:5000/api` |
 | `server/.env` | `PORT` | Port the Express server listens on | `5000` |
 | `server/.env` | `CLIENT_ORIGIN` | Allowed CORS origin for frontend requests | `http://localhost:5173` |
+| `server/.env` | `MONGODB_URI` | MongoDB connection string | `mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>` |
 
 ## API Endpoints
 
 | Method | Path | Description |
 | --- | --- | --- |
 | `GET` | `/api/health` | Returns `{ status: "ok", service: "vidhya-thrive-api", timestamp }` (`200 OK`). Unknown routes return JSON `404`. |
+| `GET` | `/api/subjects` | Lists published subjects (optional `?exam=JEE` or `?exam=NEET`). |
+| `GET` | `/api/subjects/:subjectSlug/chapters` | Lists published chapters for a published subject. |
+| `GET` | `/api/subjects/:subjectSlug/chapters/:chapterSlug` | Returns a published chapter overview and its published topics. |
+| `GET` | `/api/subjects/:subjectSlug/chapters/:chapterSlug/topics/:topicSlug` | Returns a published topic with `hasQuiz`, `prevTopic`, and `nextTopic`. |
+| `GET` | `/api/subjects/:subjectSlug/chapters/:chapterSlug/topics/:topicSlug/quiz` | Returns published quiz questions/options only (no correct answers or explanations). |
 
 ## Known Limitations & Pending Features
 
 ### Known Limitations
-- Backend (`server/`) currently provides only `GET /api/health` and security/error middleware; no database, authentication, or content/quiz APIs are connected yet, and the frontend is not wired to the backend.
+- Backend (`server/`) currently provides read-only published content/quiz APIs and `GET /api/health`; no auth, server-side quiz scoring, or write APIs exist yet, and the frontend is not wired to the backend yet.
 - No authentication, signup, login, or user accounts exist yet.
 - The contact CTA uses a static `mailto:` link rather than a backend-connected form.
 - Learning pages display mock sample content from `src/data/learningData.js` (1 chapter per subject, 2 topics per chapter) with diagram/video placeholders.
